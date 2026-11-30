@@ -35,3 +35,11 @@ Float for floating types default is f64
 # char 
 * single letter with single qwuotes
 * 4 bytes
+
+
+# String vs &str 
+
+* String is mutable while &str is just view of utf-8 characters
+* String does not have fixed size while &str has fixed size
+* String stores in heap while &str in stack
+* &str is quicker 
