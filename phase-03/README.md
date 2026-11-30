@@ -99,3 +99,40 @@ error[E0382]: borrow of moved value: `s`
 
 
 
+```rust
+// Borrowing 
+// Borrowing rules :
+// We can borrow either one mutable or any number of immutable references at time
+// Reference has to be valid
+// Borrowing mutable ones requires owner to be mutable
+fn main(){
+    let mut s:String = String::from("hello");
+    do_some_thing(&s);
+    println!("{}",s);
+    let x = &mut s;
+    x.push_str("world");
+    println!("{}",x);
+}
+fn do_some_thing(x:&String){
+    println!("{}",x);
+}
+```
+
+
+```rust
+// Borrowing 
+// Borrowing rules :
+// We can borrow either one mutable or any number of immutable references at time
+// Reference has to be valid
+// Borrowing mutable ones requires owner to be mutable
+fn main(){
+    let mut s:String = String::from("hello");
+    let x = &s;
+    let y = &s;
+    print!("{} {} ",x,y);
+    let z = &mut s;
+    println!("{}",x);
+}
+
+```
+Wer cannot borrow mutable when there is another references used after wards we should gets only after ensure anywhere else after this code
