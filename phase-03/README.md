@@ -31,3 +31,71 @@ They tend to copy from stack
 
 ## Values in heap tends to move the ownership 
 
+
+```rust
+
+fn main(){
+    let x:String = String::from("hello");
+    let y:String = x;
+    println!("{}",x);
+}
+```
+```txt
+Compiling playground v0.0.1 (/playground)
+error[E0382]: borrow of moved value: `x`
+ --> src/main.rs:5:19
+  |
+3 |     let x:String = String::from("hello");
+  |         - move occurs because `x` has type `String`, which does not implement the `Copy` trait
+4 |     let y:String = x;
+  |                    - value moved here
+5 |     println!("{}",x);
+  |                   ^ value borrowed here after move
+```
+
+
+# here 
+```rust
+
+fn main(){
+    let x:i32 = 12;
+    do_some_thing(x);
+    println!("{}",x);
+}
+fn do_some_thing(x:i32){
+    println!("{}",x);
+}
+```
+Just copied 
+
+
+```rust
+
+fn main(){
+    let s:String = String::from("hello");
+    do_some_thing(s);
+    println!("{}",s);
+}
+fn do_some_thing(x:String){
+    println!("{}",x);
+}
+```
+
+fix :
+```txt
+Standard Error
+   Compiling playground v0.0.1 (/playground)
+error[E0382]: borrow of moved value: `s`
+ --> src/main.rs:5:19
+  |
+3 |     let s:String = String::from("hello");
+  |         - move occurs because `s` has type `String`, which does not implement the `Copy` trait
+4 |     do_some_thing(s);
+  |                   - value moved here
+5 |     println!("{}",s);
+  |                   ^ value borrowed here after move
+```
+
+
+
+
