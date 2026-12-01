@@ -3,4 +3,4 @@ fn main(){
 }
 
 // The above code gives warning
-// naming convention for constants is screaming snakecase 
+// naming convention for constants is SCREAMING_SNAKE_CASE

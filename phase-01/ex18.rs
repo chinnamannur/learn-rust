@@ -14,7 +14,7 @@ fn main(){
    * Shadowing allows to define other types since it creates new variable
 
 
-   The above meta makes it supress warnings of unused variables 
+   The above lint attribute  makes it supress warnings of unused variables 
 
 
 */

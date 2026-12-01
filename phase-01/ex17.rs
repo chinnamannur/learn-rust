@@ -5,4 +5,5 @@ fn main(){
 
 // Both are immutable
 // constants are compile time expression
-// let uses runtime expressions 
+// let accepts any expressions including runtime expressions
+// const is restrictied evaluate to compile time expressions

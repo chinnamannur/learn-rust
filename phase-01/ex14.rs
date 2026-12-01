@@ -8,5 +8,5 @@ fn main(){
 
 
 // constants can be present outside the function
-// constants can overshadow the other constants in the global and scope
+// cinner scope constants overhsadow the outerscope constants
 
