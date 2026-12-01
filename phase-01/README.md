@@ -1,6 +1,6 @@
 # Variables 
 
-1. Variables unintialised cannot infer type from value so they should have annotated types
+1. If the Variables cannot able to infer type it gives error
 
 ```rust
 fn main(){
